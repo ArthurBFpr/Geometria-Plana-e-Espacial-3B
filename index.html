@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Interativo de Geometria Espacial</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Geometria Plana & Espacial Interativa</h1>
+        <p>Explore conceitos, a história e as fórmulas fundamentais com projeções interativas.</p>
+    </header>
+
+    <main>
+        <!-- INTRODUÇÃO GERAL À GEOMETRIA -->
+        <section class="intro-section">
+            <h2 class="section-title">O que é a Geometria e como ela surgiu?</h2>
+            <div class="intro-content">
+                <p>
+                    A palavra <strong>Geometria</strong> vem do grego <em>"Geo"</em> (Terra) e <em>"Metria"</em> (Medida) — ou seja, literalmente significa <strong>"Medir a Terra"</strong>. Ela é uma das ramificações mais antigas da Matemática, dedicada ao estudo do espaço, tamanhos, posições relativas e propriedades das figuras.
+                </p>
+                <div class="history-grid">
+                    <div class="history-card">
+                        <h4>A Origem Prática (Egito Antigo)</h4>
+                        <p>A geometria surgiu de uma necessidade puramente prática. Todos os anos, o Rio Nilo inundava as terras agrícolas do Egito, apagando as marcações de limites entre as plantações. Os agrimensores da época recalculavam os territórios usando conceitos básicos de linhas, triângulos e retângulos.</p>
+                    </div>
+                    <div class="history-card">
+                        <h4>A Formalização (Grécia Antiga)</h4>
+                        <p>O matemático <strong>Euclides de Alexandria</strong> escreveu a obra <em>"Os Elementos"</em>, organizando todo o conhecimento geométrico de sua época em axiomas e postulados. É por isso que a geometria que estudamos na escola é chamada de <strong>Geometria Euclidiana</strong>.</p>
+                    </div>
+                </div>
+                <p class="intro-footer">
+                    Hoje, ela se divide didaticamente em duas frentes principais: a <strong>Geometria Plana</strong> (2D) e a <strong>Geometria Espacial</strong>, que adiciona a terceira dimensão (a profundidade) para analisar o volume dos objetos.
+                </p>
+            </div>
+        </section>
+
+        <!-- GEOMETRIA PLANA -->
+        <h2 class="section-title">Geometria Plana (2D)</h2>
+        <div class="grid-container">
+            <div class="card">
+                <h3>Triângulo</h3>
+                <p>Polígono de três lados extremamente rígido e estável. A soma dos ângulos internos é sempre 180°.</p>
+                <div class="formula">Área = (b × h) / 2</div>
+                <div class="canvas-2d-container">
+                    <canvas id="canvas-triangle" width="200" height="150"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Retângulo</h3>
+                <p>Quadrilátero com quatro ângulos retos (90°). Base de cálculo para a maioria das áreas bidimensionais.</p>
+                <div class="formula">Área = Base × Altura</div>
+                <div class="canvas-2d-container">
+                    <canvas id="canvas-rectangle" width="200" height="150"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Paralelogramo</h3>
+                <p>Quadrilátero com lados opostos paralelos e iguais. Pode ser visualizado como um retângulo inclinado.</p>
+                <div class="formula">Área = Base × Altura</div>
+                <div class="canvas-2d-container">
+                    <canvas id="canvas-parallelogram" width="200" height="150"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Trapézio</h3>
+                <p>Quadrilátero com apenas dois lados paralelos (as bases). Possui formatos isósceles, retângulos ou escalenos.</p>
+                <div class="formula">Área = ((B + b) × h) / 2</div>
+                <div class="canvas-2d-container">
+                    <canvas id="canvas-trapezoid" width="200" height="150"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Círculo</h3>
+                <p>Região delimitada por uma circunferência onde todos os pontos estão à mesma distância do centro.</p>
+                <div class="formula">Área = π × r²</div>
+                <div class="canvas-2d-container">
+                    <canvas id="canvas-circle" width="200" height="150"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- GEOMETRIA ESPACIAL -->
+        <h2 class="section-title">Geometria Espacial (3D Interativa)</h2>
+        <div class="grid-container">
+            <div class="card">
+                <h3>Cubo</h3>
+                <p>Sólido geométrico regular composto por 6 faces quadradas idênticas.</p>
+                <div class="formula">Volume = Lado³</div>
+                <div class="container3d" id="cube3d"></div>
+            </div>
+            <div class="card">
+                <h3>Prisma (Hexagonal)</h3>
+                <p>Sólido delimitado por duas bases poligonais paralelas e idênticas.</p>
+                <div class="formula">Volume = Área da Base × Altura</div>
+                <div class="container3d" id="prism3d"></div>
+            </div>
+            <div class="card">
+                <h3>Pirâmide</h3>
+                <p>Base poligonal com faces laterais triangulares que convergem no vértice.</p>
+                <div class="formula">Volume = (Área da Base × Altura) / 3</div>
+                <div class="container3d" id="pyramid3d"></div>
+            </div>
+            <div class="card">
+                <h3>Cilindro</h3>
+                <p>Sólido de revolução alongado que possui duas bases circulares paralelas.</p>
+                <div class="formula">Volume = π × r² × h</div>
+                <div class="container3d" id="cylinder3d"></div>
+            </div>
+            <div class="card">
+                <h3>Cone</h3>
+                <p>Sólido com base circular afunilada uniformemente até o vértice.</p>
+                <div class="formula">Volume = (π × r² × h) / 3</div>
+                <div class="container3d" id="cone3d"></div>
+            </div>
+            <div class="card">
+                <h3>Esfera</h3>
+                <p>Sólido tridimensional simétrico composto por pontos equidistantes do centro.</p>
+                <div class="formula">Volume = (4/3) × π × r³</div>
+                <div class="container3d" id="sphere3d"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
